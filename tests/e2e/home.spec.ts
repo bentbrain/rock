@@ -10,7 +10,9 @@ test("renders the daily Rockbusters game", async ({ page }) => {
   ).toBeVisible();
   await expect(page.getByText(/^#\d+:/)).toBeVisible();
   await expect(page.getByRole("button", { name: "Submit" })).toBeDisabled();
-  await expect(page.getByText(/\(built by @bent\.brain\)/)).toBeVisible();
+  await expect(
+    page.getByRole("link", { name: "View on GitHub" })
+  ).toHaveAttribute("href", "https://github.com/bentbrain/rockbusters");
 });
 
 test("submits a guess without leaving the page", async ({ page }) => {

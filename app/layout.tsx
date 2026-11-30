@@ -15,6 +15,7 @@ import {
   siteTitle,
 } from "@/lib/seo";
 import { getCurrentItem } from "@/lib/utils";
+import { GitHubLogoIcon } from "@radix-ui/react-icons";
 import { Analytics } from "@vercel/analytics/react";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { GeistSans } from "geist/font/sans";
@@ -120,16 +121,15 @@ export default function RootLayout({
                   initialTimeLeft={initialTimeLeft}
                   serverTime={currentTime}
                 />
-                <p className="font-mono text-xs text-muted-foreground">
-                  (built by{" "}
-                  <a
-                    target="_blank"
-                    className=" hover:underline"
-                    href="https://www.instagram.com/bent.brain/"
-                  >
-                    @bent.brain)
-                  </a>
-                </p>
+                <a
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1.5 font-mono text-xs text-muted-foreground hover:underline"
+                  href="https://github.com/bentbrain/rockbusters"
+                >
+                  <GitHubLogoIcon aria-hidden="true" />
+                  View on GitHub
+                </a>
               </div>
             </div>
             <Toaster />
